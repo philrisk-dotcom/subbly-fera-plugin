@@ -20,9 +20,13 @@ Done: you hold the thank-you page path and know where it reads the order ID.
 
 ## 2. Check the keys and connections
 
+The two Fera keys are this plugin's config fields, so they live only in the plugin's settings. Never collect them with a `request_info` form or any other env var form: the `PLUGIN_` and `NEXT_PUBLIC_PLUGIN_` names are reserved, and the form cannot save them. Never ask for them in the chat either.
+
+If `NEXT_PUBLIC_PLUGIN_SUBBLY_FERA__STORE_PK` or `PLUGIN_SUBBLY_FERA__SECRET_KEY` is empty, tell the user to open the Fera Reviews plugin's settings in the project, paste the public key (it starts with `pk_`) and the secret key from Fera (Configuration > Developers > API Keys), and save. Wait until they say it is done. A saved value reaches the sandbox at the next sync.
+
 Run `node scripts/fera-check.mjs`. It checks both Fera keys and Subbly order access, and prints one PASS or FAIL line for each.
 
-- A Fera key FAIL: tell the user to copy both keys from Fera (Configuration > Developers > API Keys) into the plugin's config fields, then wait and run the check again.
+- A Fera key FAIL: tell the user to re-copy that key from Fera into the plugin's settings, as above, then wait and run the check again.
 - A Subbly FAIL: report the line to the user and stop. The project's Subbly API key cannot read orders, and the order hand-off depends on it.
 
 Done: every line is PASS.
